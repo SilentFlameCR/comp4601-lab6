@@ -13,8 +13,6 @@ This project implements a user-based nearest neighbour collaborative filtering a
 ### Files
 - `recommender.js` - Core collaborative filtering algorithm implementation
 - `server.js` - Express server with REST API endpoints
-- `test-recommender.js` - Command-line testing script
-- `test-api.js` - API endpoint testing script
 - `package.json` - Node.js dependencies
 
 ## Installation
@@ -67,22 +65,6 @@ curl "http://localhost:3000/recommendations/test2?type=user&user=Alice&item=Item
 # Test3 dataset
 curl "http://localhost:3000/recommendations/test3?type=user&user=User2&item=Item3"
 ```
-
-## Testing
-
-### Run Algorithm Tests
-```bash
-npm test
-```
-
-This displays the ratings matrix and all predictions for each dataset.
-
-### Run API Tests
-```bash
-node test-api.js
-```
-
-This validates all API endpoints with 10 comprehensive tests.
 
 ## Datasets
 
