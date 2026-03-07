@@ -66,7 +66,10 @@ app.get('/recommendations/:datasetName', (req, res) => {
     });
   }
 
-  res.json(recommendation);
+  res.json({
+    score: Math.round(recommendation.score * 100) / 100,
+    source: recommendation.source
+  });
 });
 
 app.get('/', (req, res) => {

@@ -50,8 +50,8 @@ class CollaborativeFilteringRecommender {
       return 0;
     }
     
-    const mean1 = commonItems.reduce((sum, i) => sum + ratings1[i], 0) / commonItems.length;
-    const mean2 = commonItems.reduce((sum, i) => sum + ratings2[i], 0) / commonItems.length;
+    const mean1 = this.getUserMean(user1Index);
+    const mean2 = this.getUserMean(user2Index);
     
     let numerator = 0;
     let sumSq1 = 0;
@@ -118,7 +118,7 @@ class CollaborativeFilteringRecommender {
       const neighbourRating = this.ratings[neighbourIndex][itemIndex];
       
       numerator += similarity * (neighbourRating - neighbourMean);
-      denominator += Math.abs(similarity);
+      denominator += similarity;
     }
     
     if (denominator === 0) {
@@ -127,7 +127,7 @@ class CollaborativeFilteringRecommender {
     
     const prediction = targetUserMean + (numerator / denominator);
     
-    return Math.max(1, Math.min(5, prediction));
+    return prediction;
   }
 
   getUserMean(userIndex) {
