@@ -32,9 +32,9 @@ app.get('/recommendations/:datasetName', (req, res) => {
     });
   }
 
-  if (type !== 'user') {
+  if (type !== 'user' && type !== 'item') {
     return res.status(400).json({
-      error: 'Only user-based recommendations are supported (type=user)'
+      error: 'Invalid type parameter. Must be "user" or "item"'
     });
   }
 
@@ -58,7 +58,7 @@ app.get('/recommendations/:datasetName', (req, res) => {
     });
   }
 
-  const recommendation = recommender.getRecommendation(user, item);
+  const recommendation = recommender.getRecommendation(user, item, type);
   
   if (!recommendation) {
     return res.status(404).json({
@@ -75,13 +75,19 @@ app.get('/recommendations/:datasetName', (req, res) => {
 app.get('/', (req, res) => {
   res.send(`
     <h1>Collaborative Filtering Recommender System</h1>
-    <p>Use: GET /recommendations/:datasetName?type=user&user=USERNAME&item=ITEMNAME</p>
-    <p>Available datasets: test, test2, test3</p>
-    <h2>Examples:</h2>
+    <p>Use: GET /recommendations/:datasetName?type=[user|item]&user=USERNAME&item=ITEMNAME</p>
+    <p>Available datasets: test, test2, test3, test4</p>
+    <h2>Examples (User-based):</h2>
     <ul>
       <li><a href="/recommendations/test?type=user&user=Alice&item=Item5">/recommendations/test?type=user&user=Alice&item=Item5</a></li>
       <li><a href="/recommendations/test2?type=user&user=Alice&item=Item1">/recommendations/test2?type=user&user=Alice&item=Item1</a></li>
-      <li><a href="/recommendations/test3?type=user&user=User2&item=Item3">/recommendations/test3?type=user&user=User2&item=Item3</a></li>
+      <li><a href="/recommendations/test4?type=user&user=Alice&item=Item1">/recommendations/test4?type=user&user=Alice&item=Item1</a></li>
+    </ul>
+    <h2>Examples (Item-based):</h2>
+    <ul>
+      <li><a href="/recommendations/test?type=item&user=Alice&item=Item5">/recommendations/test?type=item&user=Alice&item=Item5</a></li>
+      <li><a href="/recommendations/test2?type=item&user=Alice&item=Item1">/recommendations/test2?type=item&user=Alice&item=Item1</a></li>
+      <li><a href="/recommendations/test4?type=item&user=User2&item=Item1">/recommendations/test4?type=item&user=User2&item=Item1</a></li>
     </ul>
   `);
 });
@@ -92,4 +98,5 @@ app.listen(PORT, () => {
   loadDataset('test');
   loadDataset('test2');
   loadDataset('test3');
+  loadDataset('test4');
 });
