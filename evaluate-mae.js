@@ -137,9 +137,9 @@ class MAEEvaluator {
    * 4. Compute weighted average: pred = Σ(sim × rating) / Σ(sim)
    * 
    * ERROR HANDLING:
-   * - No neighbours found → fallback to user mean
-   * - Zero denominator → fallback to user mean
-   * - NaN/Infinity → fallback to user mean
+   * - No neighbours found -> fallback to user mean
+   * - Zero denominator -> fallback to user mean
+   * - NaN/Infinity -> fallback to user mean
    * - Final prediction clamped to [1, 5]
    * 
    * @param {number} userIndex - User making the rating
@@ -167,7 +167,7 @@ class MAEEvaluator {
     similarities.sort((a, b) => b.similarity - a.similarity);
     const neighbours = similarities.slice(0, this.neighbourhoodSize);
     
-    // Edge case: No neighbours found → fallback to user mean
+    // Edge case: No neighbours found -> fallback to user mean
     if (neighbours.length === 0) {
       return this.getUserMean(userIndex, itemIndex);
     }
@@ -182,14 +182,14 @@ class MAEEvaluator {
       denominator += similarity;
     }
     
-    // Edge case: Zero denominator → fallback to user mean
+    // Edge case: Zero denominator -> fallback to user mean
     if (denominator === 0 || isNaN(denominator) || !isFinite(denominator)) {
       return this.getUserMean(userIndex, itemIndex);
     }
     
     const prediction = numerator / denominator;
     
-    // Edge case: Invalid prediction → fallback to user mean
+    // Edge case: Invalid prediction -> fallback to user mean
     if (isNaN(prediction) || !isFinite(prediction)) {
       return this.getUserMean(userIndex, itemIndex);
     }
