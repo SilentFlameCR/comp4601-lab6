@@ -3,7 +3,7 @@
 **Student Names:** Rahul Rodrigues & Emily Amos
 **Student Ids:** 101145082 & 101311817
  
-**Video Demo URL:** [Youtube unlisted video link]()
+**Video Demo URL:** [Youtube unlisted video link](https://youtu.be/-p0NScgdJdc)
 
 ## Overview
 This lab implements the "leave-one-out" evaluation strategy to compute the Mean Absolute Error (MAE) for collaborative filtering recommender systems.
